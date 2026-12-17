@@ -3796,8 +3796,56 @@ html.native.glass .nbox {
   backdrop-filter: blur(30px) saturate(1.6);
 }
 .toast {
-  background: rgba(40, 42, 46, .78) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .4), inset 0 0 0 1px rgba(255, 255, 255, .08);
+  left: 50%;
+  bottom: 146px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 420px;
+  max-width: 900px;
+  padding: 16px 28px 16px 16px;
+  border-radius: 20px;
+  background: rgba(24, 25, 28, .92) !important;
+  color: #f4f4f5;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .467), inset 0 0 0 1px rgba(255, 255, 255, .07);
+  animation: tsin .38s cubic-bezier(.2, .8, .2, 1);
+  transition: opacity .3s, transform .3s;
+}
+.toast.out {
+  opacity: 0;
+  transform: translate(-50%, 14px);
+}
+@keyframes tsin {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(.96);
+  }
+}
+.tsi {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.tst {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.tst b {
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.tst small {
+  font-size: 19px;
+  color: rgba(255, 255, 255, .65);
+  line-height: 1.3;
 }
 .vhud,
 .voice,
@@ -4035,14 +4083,24 @@ html.native:not(.glass) .sheet {
     const sh = nm ? w.length <= 6 ? w : w.split(/\s+/).map((x) => x[0]).join("").slice(0, 4) : fmt(f || 0);
     return `<span class="lg" style="width:${z}px;height:${z}px;background:linear-gradient(145deg,${c},${c}aa);font-size:${Math.round(z * (sh.length <= 3 ? 0.36 : sh.length <= 5 ? 0.26 : 0.2))}px;border-radius:${Math.round(z * 0.22)}px">${esc(sh)}</span>`;
   }, toast2 = function(t) {
-    var _a;
-    if (TQUIET.test(String(t))) return;
-    (_a = s.querySelector(".toast")) == null ? void 0 : _a.remove();
+    t = String(t);
+    if (TQUIET.test(t)) return;
+    const old = s.querySelector(".toast");
+    if (old) {
+      old.remove();
+    }
+    const k = /autovelox/i.test(t) ? ["camera", "#e5484d"] : /aggiorn/i.test(t) ? ["save", "#3e8bff"] : /(non |errore|impossibil|manca|nessun|niente|scadut|spent|solo )/i.test(t) ? ["info", "#f5a524"] : ["check", "#30a46c"];
+    const m = t.match(/^([^:·]{3,40})[:·]\s*(.+)$/);
+    const ti = m ? m[1] : t, sub2 = m ? m[2] : "";
     const d = document.createElement("div");
     d.className = "toast";
-    d.textContent = t;
+    d.innerHTML = `<span class="tsi" style="background:${k[1]}26;color:${k[1]}">${ic(k[0], 26, k[1])}</span><span class="tst"><b>${esc(ti)}</b>${sub2 ? `<small>${esc(sub2)}</small>` : ""}</span>`;
     s.appendChild(d);
-    setTimeout(() => d.remove(), 2200);
+    const life = Math.min(6e3, 2600 + t.length * 35);
+    setTimeout(() => {
+      d.classList.add("out");
+      setTimeout(() => d.remove(), 320);
+    }, life);
   }, sunTimes2 = function(d = /* @__PURE__ */ new Date()) {
     const lat = typeof NS != "undefined" && NS.lat || 45.5, lon = typeof NS != "undefined" && NS.lon || 9.2, rad = Math.PI / 180, N = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (N - 1 + 0.5), eq = 229.18 * (75e-6 + 1868e-6 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g)), dc = 6918e-6 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 6758e-6 * Math.cos(2 * g) + 907e-6 * Math.sin(2 * g), ha = Math.acos(Math.min(1, Math.max(-1, Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(dc)) - Math.tan(lat * rad) * Math.tan(dc)))) / rad, tz = -d.getTimezoneOffset();
     return [720 - 4 * (lon + ha) - eq + tz, 720 - 4 * (lon - ha) - eq + tz];
