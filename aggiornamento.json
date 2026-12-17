@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612172233,
+  "v": 202612172240,
   "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/main/web/index.html",
-  "size": 929613
+  "size": 929560
  },
- "note": "Info memoria resta aperta"
+ "note": "App: TIMVISION corretta, tolta Impostazioni"
 }
