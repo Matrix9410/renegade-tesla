@@ -572,6 +572,58 @@ svg.i {
   top: 0;
   width: 640px;
   height: 1080px;
+  transform-origin: 50% 52%;
+  transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+}
+#car.tilt {
+  transform: perspective(900px) translateY(190px) rotateX(50deg) scale(1.12, 1.25);
+}
+.L .pg:first-child:has(#car) {
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(
+      transparent 0,
+      transparent 250px,
+      #000 420px);
+  mask-image:
+    linear-gradient(
+      transparent 0,
+      transparent 250px,
+      #000 420px);
+}
+.prnd {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+  font: 500 22px/1 Roboto, sans-serif;
+  color: var(--mu);
+  opacity: .55;
+}
+.prnd i {
+  font-style: normal;
+}
+.prnd i.d {
+  color: var(--tx);
+  opacity: 1;
+}
+.rev .prnd i.d {
+  color: var(--mu);
+}
+.rev .prnd i.r {
+  color: var(--tx);
+}
+.prnd {
+  opacity: 1;
+}
+.prnd i {
+  opacity: .45;
+}
+.prnd i.d,
+.rev .prnd i.r {
+  opacity: 1;
+}
+.rev .prnd i.d {
+  opacity: .45;
 }
 .tag {
   position: absolute;
@@ -3077,37 +3129,40 @@ svg.i {
 }
 .rev .turn.dt {
   opacity: 0;
-  transform: translate(-50%, 12px);
+  transform: translateY(-12px);
   pointer-events: none;
 }
 .turn.dt {
-  top: auto;
-  bottom: 140px;
-  left: 50%;
-  right: auto;
-  width: 220px;
-  transform: translateX(-50%);
-  padding: 10px 14px;
-  gap: 10px;
-  border-radius: 14px;
-  animation: none;
+  top: 250px;
+  bottom: auto;
+  left: 24px;
+  right: 24px;
+  width: auto;
+  transform: none;
+  padding: 20px 24px;
+  gap: 22px;
+  border-radius: 18px;
+  animation: dn .4s cubic-bezier(.2, .8, .2, 1);
 }
 .turn.dt svg,
 .turn.dt img {
-  width: 30px;
-  height: 30px;
+  width: 64px;
+  height: 64px;
+  flex: none;
 }
 .turn.dt > div {
   min-width: 0;
 }
 .turn.dt > div > div:first-child {
-  font-size: 24px !important;
+  font-size: 40px !important;
+  font-weight: 500;
 }
 .turn.dt > div > div:last-child {
-  font-size: 14px !important;
+  font-size: 22px !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  opacity: .85;
 }
 #dalert {
   position: absolute;
@@ -4552,10 +4607,10 @@ html.native:not(.glass) .sheet {
     const park = isPark();
     s.innerHTML = (park ? parkHTML2() : `
  <div class="L"><div class="lp" id="lp" style="transform:translateX(-${lpage * 640}px)">
-   <div class="pg">${mapLeft ? `${NATIVE && window.L || !NATIVE && window.SIMPM ? '<div id="map"></div>' : '<canvas id="map"></canvas>'}${navOn ? `<div class="turn sm">${TNf().a ? `<img src="${TNf().a}" width="44" height="44" alt="">` : turnSVG(44)}<div><div style="font-size:32px;font-weight:500">${TNf().d}</div><div style="font-size:19px;opacity:.8">${TNf().s}</div></div></div>` : ""}<div class="lsw" aria-hidden="true"></div><button class="pill swapm" id="swapM">${ic("screen", 26)}Mappa grande</button>` : `<canvas id="car" width="640" height="1080"></canvas><div id="tags"></div>${navOn ? `<div class="turn sm dt">${TNf().a ? `<img src="${TNf().a}" width="44" height="44" alt="">` : turnSVG(44)}<div><div style="font-size:32px;font-weight:500">${TNf().d}</div><div style="font-size:19px;opacity:.8">${TNf().s}</div></div></div>` : ""}<div id="dalert"></div>`}</div>
+   <div class="pg">${mapLeft ? `${NATIVE && window.L || !NATIVE && window.SIMPM ? '<div id="map"></div>' : '<canvas id="map"></canvas>'}${navOn ? `<div class="turn sm">${TNf().a ? `<img src="${TNf().a}" width="44" height="44" alt="">` : turnSVG(44)}<div><div style="font-size:32px;font-weight:500">${TNf().d}</div><div style="font-size:19px;opacity:.8">${TNf().s}</div></div></div>` : ""}<div class="lsw" aria-hidden="true"></div><button class="pill swapm" id="swapM">${ic("screen", 26)}Mappa grande</button>` : `<canvas id="car" width="640" height="1080"></canvas><div id="tags"></div><div id="dalert"></div>`}</div>
    <div class="pg" id="calpg">${calHTML2()}</div></div>
   ${statusHTML2()}
-  <div class="spd ${mapLeft && lpage == 0 ? "glassy" : ""}"><b id="spdv">${Math.round(speed)}</b>${limHTML2()}<em class="gr">R</em><span>km/h</span></div>
+  <div class="spd ${mapLeft && lpage == 0 ? "glassy" : ""}"><b id="spdv">${Math.round(speed)}</b>${limHTML2()}<span>km/h</span><div class="prnd"><i>P</i><i class="r">R</i><i>N</i><i class="d">D</i></div></div>
   <div class="ldots">${[0, 1].map((i) => `<button data-lp="${i}" aria-label="${i ? "Calendario" : mapLeft ? "Mappa" : "Auto"}" class="${lpage == i ? "on" : ""}"></button>`).join("")}</div>
  </div>
  <div class="R">${mapLeft ? `<div class="rcar"><div class="refl"><img src="${light ? CAR3_L : CAR3_D}" alt=""></div><div class="hcar three"><img src="${light ? CAR3_L : CAR3_D}" alt="La tua Renegade"></div></div>
@@ -5078,6 +5133,7 @@ html.native:not(.glass) .sheet {
     raf = 0;
     const cv = s.querySelector("#car");
     if (!cv) return;
+    cv.classList.toggle("tilt", !CAR.reverse && S.sw.persp !== false);
     const g = cv.getContext("2d"), w = 640, h = 1080;
     const dt = last ? Math.min(64, now - last) : 16;
     last = now;
@@ -5106,6 +5162,27 @@ html.native:not(.glass) .sheet {
       g.fillStyle = gr;
       g.fillRect(rx, ry, rw, rh);
     }
+    if (NAV.on && NS.nav && NS.nav.active) {
+      const cx = X((G.L + G.R) / 2), ppm = cw * 1.84 / 3.5, yf = Y(G.F), ar = NS.nav.ar || "s", dir = /L$/.test(ar) ? -1 : /^(r|sr|hr)$/.test(ar) ? 1 : 0, yt = yf - (NS.nav.dm || 9999) * ppm;
+      g.save();
+      const rg = g.createLinearGradient(0, 0, 0, h);
+      rg.addColorStop(0, "rgba(62,139,255,0)");
+      rg.addColorStop(0.25, "rgba(62,139,255,.55)");
+      rg.addColorStop(1, "rgba(62,139,255,.75)");
+      g.strokeStyle = rg;
+      g.lineWidth = cw * 0.62;
+      g.lineCap = "butt";
+      g.lineJoin = "round";
+      g.beginPath();
+      g.moveTo(cx, yf + cw * 0.08);
+      if (dir && yt > 40) {
+        g.lineTo(cx, yt + cw * 0.4);
+        g.quadraticCurveTo(cx, yt, cx + dir * cw * 0.5, yt - cw * 0.05);
+        g.lineTo(cx + dir * w, yt - cw * 0.05);
+      } else g.lineTo(cx, 0);
+      g.stroke();
+      g.restore();
+    }
     {
       const tv = speed >= 1 ? speed : 0;
       A.rv += (tv - A.rv) * (1 - Math.exp(-dt / 400));
@@ -5115,8 +5192,8 @@ html.native:not(.glass) .sheet {
       const lx = [X(G.L) - cw * 0.42, X(G.R) + cw * 0.42], ra = Math.min(1, 0.55 + A.rv / 60);
       const fade = g.createLinearGradient(0, 120, 0, h - 60);
       fade.addColorStop(0, pcs(1));
-      fade.addColorStop(0.2, pcs(0));
-      fade.addColorStop(0.82, pcs(0));
+      fade.addColorStop(0.12, pcs(0));
+      fade.addColorStop(0.9, pcs(0));
       fade.addColorStop(1, pcs(1));
       const asf = g.createLinearGradient(lx[0] - cw * 0.5, 0, lx[1] + cw * 0.5, 0), ac = light ? "0,0,0" : "255,255,255";
       asf.addColorStop(0, `rgba(${ac},0)`);
@@ -5136,10 +5213,20 @@ html.native:not(.glass) .sheet {
       }
       for (const x of lx) {
         g.beginPath();
-        g.moveTo(x, 140);
-        g.lineTo(x, h - 40);
+        g.moveTo(x, 0);
+        g.lineTo(x, h);
         g.stroke();
       }
+      const lw = lx[1] - lx[0];
+      g.setLineDash([]);
+      g.globalAlpha = 0.55;
+      for (const x of [lx[0] - lw * 0.95, lx[1] + lw * 0.95]) {
+        g.beginPath();
+        g.moveTo(x, 0);
+        g.lineTo(x, h);
+        g.stroke();
+      }
+      g.globalAlpha = 1;
       g.restore();
       g.fillStyle = fade;
       g.fillRect(0, 0, w, h);
@@ -6795,7 +6882,7 @@ html.native:not(.glass) .sheet {
       }
     }
     const left = NAV.time * (rem / Math.max(1, NAV.tot)), arr = new Date(Date.now() + left * 1e3), hh = String(arr.getHours()).padStart(2, "0") + ":" + String(arr.getMinutes()).padStart(2, "0");
-    NS.nav = { active: true, dist: fmtD(dn), street: nx ? nx.txt || nx.st : "Destinazione", eta: "arrivo " + hh + "<br>" + Math.max(1, Math.round(left / 60)) + " min \xB7 " + fmtD(rem), arrow: AR[manArrow2(nx ? nx.t : 4)] };
+    NS.nav = { active: true, dm: dn, ar: nx ? manArrow2(nx.t) : "f", dist: fmtD(dn), street: nx ? nx.txt || nx.st : "Destinazione", eta: "arrivo " + hh + "<br>" + Math.max(1, Math.round(left / 60)) + " min \xB7 " + fmtD(rem), arrow: AR[manArrow2(nx ? nx.t : 4)] };
     navUI2();
     if (force || !NAV.lt || Date.now() - NAV.lt > 900) {
       NAV.lt = Date.now();
