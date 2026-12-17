@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612172231,
+  "v": 202612172233,
   "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/main/web/index.html",
-  "size": 929397
+  "size": 929613
  },
- "note": "Più fluido, suoni dell'assistente, finestre app"
+ "note": "Info memoria resta aperta"
 }

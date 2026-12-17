@@ -6283,7 +6283,7 @@ html.native:not(.glass) .sheet {
     }).join("")}</div>`;
   }, libInfo2 = function(f) {
     const used = f.total - f.free, P2 = (x) => f.total ? x / f.total * 100 : 0, mu = f.music || 0, mv = f.movies || 0, oth = Math.max(0, used - mu - mv);
-    return `<div class="lipop" id="lipop"><div class="lt1" style="font-size:26px">Memoria dell'autoradio</div><div class="lbar"><b style="width:${P2(mu)}%;background:#3e8bff"></b><b style="width:${P2(mv)}%;background:#f5a524"></b><b style="width:${P2(oth)}%;background:var(--mu)"></b></div>
+    return `<div class="lipop ${LIB.infoOpen ? "on" : ""}" id="lipop"><div class="lt1" style="font-size:26px">Memoria dell'autoradio</div><div class="lbar"><b style="width:${P2(mu)}%;background:#3e8bff"></b><b style="width:${P2(mv)}%;background:#f5a524"></b><b style="width:${P2(oth)}%;background:var(--mu)"></b></div>
   <div class="lleg"><span><i style="background:#3e8bff"></i>Brani \xB7 ${fmtB(mu)} (${f.count || 0})</span><span><i style="background:#f5a524"></i>Film \xB7 ${fmtB(mv)} (${f.mcount || 0})</span><span><i style="background:var(--mu)"></i>Altro \xB7 ${fmtB(oth)}</span><span><i style="background:var(--bd)"></i>Libero \xB7 ${fmtB(f.free || 0)}</span></div>
   <div style="color:var(--mu);font-size:18px">Totale ${fmtB(f.total || 0)} \xB7 cartelle ${esc(f.dir || "")} e ${esc(f.mdir || "")}</div></div>`;
   }, libMenu2 = function(btn, items) {
@@ -6354,12 +6354,18 @@ html.native:not(.glass) .sheet {
     q("#linf", (e) => {
       var _a;
       e.stopPropagation();
-      (_a = b.querySelector("#lipop")) == null ? void 0 : _a.classList.toggle("on");
+      LIB.infoOpen = !LIB.infoOpen;
+      (_a = b.querySelector("#lipop")) == null ? void 0 : _a.classList.toggle("on", LIB.infoOpen);
     });
-    b.addEventListener("click", (e) => {
-      var _a;
-      if (!e.target.closest("#lipop,#linf")) (_a = b.querySelector("#lipop")) == null ? void 0 : _a.classList.remove("on");
-    });
+    if (!LIB.infoL) {
+      LIB.infoL = 1;
+      document.addEventListener("pointerdown", (e) => {
+        var _a;
+        if (!LIB.infoOpen || e.target.closest("#lipop,#linf")) return;
+        LIB.infoOpen = false;
+        (_a = s.querySelector("#lipop")) == null ? void 0 : _a.classList.remove("on");
+      }, true);
+    }
     q("#lsh", () => {
       LIB.sh = !LIB.sh;
       NAT("libMode", LIB.sh, LIB.rp);
