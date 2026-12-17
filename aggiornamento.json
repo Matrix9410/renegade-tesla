@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612172251,
+  "v": 202612172259,
   "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/main/web/index.html",
-  "size": 929991
+  "size": 931940
  },
- "note": "Ricerca stazioni e AF/TA corretti"
+ "note": "Sezione Radio, schede più stabili"
 }
