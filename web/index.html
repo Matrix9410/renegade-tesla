@@ -5081,10 +5081,22 @@ html.native:not(.glass) .sheet {
     if (!S.audio) S.audio = { bass: 10, mid: 10, treble: 10, bal: 10, fad: 10, spd: 0, prof: "all" };
     return S.audio;
   }, auSend2 = function(k, v) {
-    if (NATIVE) {
+    if (!NATIVE) return;
+    if (!AUQ.on) {
+      AUQ.on = true;
       NAT("audioSet", 1, 1);
-      NAT("audioSet", AUW[k] || k, v);
     }
+    const w = AUW[k] || k;
+    AUQ.v[w] = v;
+    if (AUQ.t[w]) return;
+    const go3 = () => {
+      AUQ.t[w] = 0;
+      AUQ.at[w] = Date.now();
+      NAT("audioSet", w, AUQ.v[w]);
+    };
+    const wait2 = 120 - (Date.now() - (AUQ.at[w] || 0));
+    if (wait2 <= 0) go3();
+    else AUQ.t[w] = setTimeout(go3, wait2);
   }, sl2 = function(id, v, min, max, lo, hi, txt) {
     const p = (v - min) / (max - min) * 100;
     return `<div class="brw aus"><span class="aul">${lo}</span><div class="brs" data-sl="${id}" data-min="${min}" data-max="${max}"><em></em><i style="width:${p}%"></i><u style="left:${p}%"></u></div><span class="aul">${hi}</span><b class="auv" id="v_${id}">${txt}</b></div>`;
@@ -9429,6 +9441,7 @@ html.native:not(.glass) .sheet {
   const LIM = { v: 0, at: 0, lat: 0, lon: 0, cams: [], camAt: 0, camLat: 0, camLon: 0, warned: {}, busy: 0 };
   const OVP = "https://overpass-api.de/api/interpreter?data=";
   const AUW = { bass: 5, mid: 7, treble: 6, bal: 4, fad: 3 };
+  const AUQ = { on: false, t: {}, v: {}, at: {} };
   const dB = (v) => v == 10 ? "0" : (v > 10 ? "+" : "\u2212") + Math.abs(v - 10);
   const balT = (v, a, b) => v == 10 ? "Centro" : v < 10 ? a + " " + (10 - v) : b + " " + (v - 10);
   const EQP = [["neutro", "Neutro", 10, 10, 10], ["bassi", "Pi\xF9 bassi", 14, 10, 11], ["voce", "Voce", 9, 13, 12], ["brillante", "Brillante", 11, 10, 14], ["notte", "Morbido", 12, 10, 8]];
