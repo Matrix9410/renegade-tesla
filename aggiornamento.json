@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612172250,
+  "v": 202612172251,
   "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/main/web/index.html",
-  "size": 929565
+  "size": 929991
  },
- "note": "Finestre delle app come nel simulatore"
+ "note": "Ricerca stazioni e AF/TA corretti"
 }

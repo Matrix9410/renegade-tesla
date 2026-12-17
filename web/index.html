@@ -4557,8 +4557,9 @@ html.native:not(.glass) .sheet {
     const p = (v - min) / (max - min) * 100;
     return `<div class="brw aus"><span class="aul">${lo}</span><div class="brs" data-sl="${id}" data-min="${min}" data-max="${max}"><em></em><i style="width:${p}%"></i><u style="left:${p}%"></u></div><span class="aul">${hi}</span><b class="auv" id="v_${id}">${txt}</b></div>`;
   }, rdsOn2 = function(bit) {
-    const r = NATIVE ? +NAT("rdsState") : S.rdsSim || 96;
-    return r >= 0 && (r & bit) == bit;
+    let r = NATIVE ? +NAT("rdsState") : -1;
+    if (!(r >= 0)) r = S.rdsLoc == null ? 96 : S.rdsLoc;
+    return (r & bit) == bit;
   }, audioHTML2 = function() {
     const a = AU2();
     return `<div class="lab">DOVE SI SENTE MEGLIO</div><div class="seg" style="margin-bottom:6px">${[["all", "Tutti"], ["drv", "Guidatore"], ["pas", "Passeggero"]].map(([k, l]) => `<button data-aprof="${k}" class="${a.prof == k ? "on" : ""}">${l}</button>`).join("")}</div>
@@ -4625,13 +4626,12 @@ html.native:not(.glass) .sheet {
     });
     const rd = (id, what, bit) => q(id, () => {
       const on = !rdsOn2(bit);
-      if (NATIVE) {
-        if (!NAT("rdsSet", what, on)) toast2("L'autoradio non ha accettato il comando");
-        setTimeout(() => fillSheet2(), 700);
-      } else {
-        S.rdsSim = (S.rdsSim || 96) ^ bit;
-        fillSheet2();
-      }
+      const cur = S.rdsLoc == null ? 96 : S.rdsLoc;
+      S.rdsLoc = on ? cur | bit : cur & ~bit;
+      save();
+      if (NATIVE && !NAT("rdsSet", what, on)) toast2("L'autoradio non ha accettato il comando");
+      fillSheet2();
+      if (NATIVE) setTimeout(() => fillSheet2(), 900);
     });
     rd("#raf", 0, 64);
     rd("#rta", 1, 32);
@@ -5265,14 +5265,19 @@ html.native:not(.glass) .sheet {
       if (e.name) S.seen[(+e.f).toFixed(1)] = e.name;
     } else if (e.st == "done" || e.st == "err") {
       SCAN.on = false;
-      const L2 = e.list || SCAN.list;
-      if (L2.length && !(e.cancel && L2.length < 3)) {
-        S.allSt = L2.map(([f, n]) => [Math.round(f * 100) / 100, n || ""]);
+      const L2 = (e.list || SCAN.list).map(([f, n]) => [Math.round(f * 100) / 100, n || ""]), old = S.allSt || [];
+      if (L2.length >= Math.max(3, Math.round(old.length * 0.5)) && !e.cancel) S.allSt = L2;
+      else {
+        const m = [...old];
+        for (const x of L2) if (!m.some((y) => Math.abs(y[0] - x[0]) < 0.05)) m.push(x);
+        S.allSt = m.sort((a, b) => a[0] - b[0]);
+      }
+      if (L2.length) {
         S.allAt = Date.now();
         rebuildST2();
         save();
       }
-      toast2(e.st == "err" ? e.msg || "Ricerca non riuscita" : e.cancel ? "Ricerca interrotta" : `Trovate ${L2.length} stazioni`);
+      toast2(e.st == "err" ? e.msg || "Ricerca non riuscita" : L2.length < 3 && old.length ? `Trovate solo ${L2.length} stazioni: ho tenuto anche quelle di prima` : e.cancel ? "Ricerca interrotta" : `Trovate ${L2.length} stazioni`);
     }
     if (sheet == "radio" && S.src == "radio") {
       const b = s.querySelector("#scanb");
