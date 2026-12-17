@@ -3089,6 +3089,46 @@ svg.i {
   z-index: 2;
   touch-action: none;
 }
+.calsh {
+  padding: 4px 24px 0;
+}
+.calsh .cal {
+  position: static;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 620px 1fr;
+  grid-template-rows: auto auto 1fr;
+  gap: 6px 48px;
+  height: 640px;
+}
+.calsh .calh,
+.calsh .calw,
+.calsh .calg {
+  grid-column: 1;
+}
+.calsh .calh {
+  margin: 0 0 8px;
+}
+.calsh .calg button {
+  height: 76px;
+  font-size: 26px;
+}
+.calsh .cald {
+  grid-column: 2;
+  grid-row: 1/span 3;
+  margin: 0;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: var(--hair);
+}
+.calsh .cev {
+  width: 100%;
+}
 .ldots {
   position: absolute;
   left: 0;
@@ -4040,6 +4080,8 @@ html.native:not(.glass) .sheet {
       drawCallouts2();
     });
   }, lpDrag2 = function() {
+    lpage = 0;
+    return;
     const L2 = s.querySelector(".L"), lp3 = s.querySelector("#lp");
     if (!L2 || !lp3) return;
     let x0 = null, dx = 0;
@@ -4142,7 +4184,7 @@ html.native:not(.glass) .sheet {
     return `<div class="cal"><div class="calh">${d.toLocaleDateString("it-IT", { month: "long", year: "numeric" })}</div><div class="calw">${["L", "M", "M", "G", "V", "S", "D"].map((x) => `<span>${x}</span>`).join("")}</div><div class="calg">${cells}</div>
   <div class="cald"><div class="lab" style="margin:6px 0 10px">${new Date(y, m, selDay).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }).toUpperCase()}</div>${ev.length ? ev.map(([h, tl, pl]) => `<button class="cev" ${pl ? `data-g="1" data-dest="${esc(pl)}"` : ""}><b>${h}</b><span>${esc(tl)}${pl ? `<small>${esc(pl)} \xB7 tocca per navigare</small>` : ""}</span></button>`).join("") : '<p style="color:var(--mu);font-size:20px;margin:0">Nessun impegno</p>'}</div></div>`;
   }, bindCal2 = function() {
-    const c = s.querySelector("#calpg");
+    const c = s.querySelector("#calpg,#calsh");
     if (!c) return;
     c.querySelectorAll("[data-day]").forEach((x) => x.onclick = () => {
       selDay = +x.dataset.day;
@@ -4607,11 +4649,9 @@ html.native:not(.glass) .sheet {
     const park = isPark();
     s.innerHTML = (park ? parkHTML2() : `
  <div class="L"><div class="lp" id="lp" style="transform:translateX(-${lpage * 640}px)">
-   <div class="pg">${mapLeft ? `${NATIVE && window.L || !NATIVE && window.SIMPM ? '<div id="map"></div>' : '<canvas id="map"></canvas>'}${navOn ? `<div class="turn sm">${TNf().a ? `<img src="${TNf().a}" width="44" height="44" alt="">` : turnSVG(44)}<div><div style="font-size:32px;font-weight:500">${TNf().d}</div><div style="font-size:19px;opacity:.8">${TNf().s}</div></div></div>` : ""}<div class="lsw" aria-hidden="true"></div><button class="pill swapm" id="swapM">${ic("screen", 26)}Mappa grande</button>` : `<canvas id="car" width="640" height="1080"></canvas><div id="tags"></div><div id="dalert"></div>`}</div>
-   <div class="pg" id="calpg">${calHTML2()}</div></div>
+   <div class="pg">${mapLeft ? `${NATIVE && window.L || !NATIVE && window.SIMPM ? '<div id="map"></div>' : '<canvas id="map"></canvas>'}${navOn ? `<div class="turn sm">${TNf().a ? `<img src="${TNf().a}" width="44" height="44" alt="">` : turnSVG(44)}<div><div style="font-size:32px;font-weight:500">${TNf().d}</div><div style="font-size:19px;opacity:.8">${TNf().s}</div></div></div>` : ""}<div class="lsw" aria-hidden="true"></div><button class="pill swapm" id="swapM">${ic("screen", 26)}Mappa grande</button>` : `<canvas id="car" width="640" height="1080"></canvas><div id="tags"></div><div id="dalert"></div>`}</div></div>
   ${statusHTML2()}
   <div class="spd ${mapLeft && lpage == 0 ? "glassy" : ""}"><b id="spdv">${Math.round(speed)}</b>${limHTML2()}<span>km/h</span><div class="prnd"><i>P</i><i class="r">R</i><i>N</i><i class="d">D</i></div></div>
-  <div class="ldots">${[0, 1].map((i) => `<button data-lp="${i}" aria-label="${i ? "Calendario" : mapLeft ? "Mappa" : "Auto"}" class="${lpage == i ? "on" : ""}"></button>`).join("")}</div>
  </div>
  <div class="R">${mapLeft ? `<div class="rcar"><div class="refl"><img src="${light ? CAR3_L : CAR3_D}" alt=""></div><div class="hcar three"><img src="${light ? CAR3_L : CAR3_D}" alt="La tua Renegade"></div></div>
   ${nboxHTML2()}
@@ -4694,7 +4734,7 @@ html.native:not(.glass) .sheet {
   }, climaChip2 = function() {
     return S.sw.climate && !(NATIVE && !NS.clLive) ? `<button class="bi clm" data-b="clima" aria-label="Clima" style="width:auto;padding:0 22px;gap:14px;font-size:34px;font-weight:300;margin-left:20px">${ic("fan", 34)}<span>${NATIVE && CL.on && CL.temp ? String(CL.temp).replace(".", ",") : CL.ext}\xB0</span><span style="display:flex;gap:3px;align-items:flex-end;height:26px">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<i style="width:4px;height:${8 + i * 2.5}px;border-radius:2px;background:${i <= CL.fan ? "var(--tx)" : "var(--bd)"}"></i>`).join("")}</span>${CL.ac && (!NATIVE || CL.on) ? `<span style="font-size:18px;font-weight:500;color:var(--hl)">A/C</span>` : ""}</button>` : "";
   }, barHTML2 = function() {
-    return `<button class="bi" data-b="car" aria-label="Auto">${ic("car", 48)}</button>${climaChip2()}<div class="sp"></div>
+    return `<button class="bi" data-b="car" aria-label="Auto">${ic("car", 48)}</button><button class="bi" data-b="cal" aria-label="Calendario">${ic("cal", 44)}</button>${climaChip2()}<div class="sp"></div>
   ${S.bar.map((id, i) => `<button class="bi cust" data-b="${esc(id)}" data-i="${i}" aria-label="${esc(BUILT[id] ? BUILT[id][1] : id)}">${itemIcon2(id, 46)}${editBar ? '<i class="rm">\xD7</i>' : ""}</button>`).join("")}
   <button class="bi" data-b="apps" aria-label="Applicazioni">${ic("apps", 46)}</button>
   <div class="sp"></div><div class="vol"><button id="vm">\u2039</button><span id="vic" class="${MUTED ? "mut" : ""}">${MUTED ? ic("volx", 40) : ic("vol", 40)}</span><button id="vp2">\u203A</button></div>`;
@@ -5644,6 +5684,11 @@ html.native:not(.glass) .sheet {
     const b = s.querySelector("#shb");
     if (!b) return;
     const n = sheet;
+    if (n == "cal") {
+      b.innerHTML = `<div id="calsh" class="calsh">${calHTML2()}</div>`;
+      bindCal2();
+      return;
+    }
     if (n == "car") {
       const M = [["quick", "Comandi rapidi", "car"], ["display", "Display", "screen"], ["audio", "Audio", "eq"], ["voice", "Voce", "mic"], ["trip", "Viaggio", "gauge"], ["agenda", "Agenda", "cal"], ["dl", "Scadenze", "bell"], ["keys", "Tasti fisici", "key"], ["info", "Sistema", "info"]];
       b.innerHTML = `<div class="menu">${M.map(([k, l, i]) => `<button data-sub="${k}" class="${sub == k ? "on" : ""}">${ic(i, 30)}${l}</button>`).join("")}</div><div class="pane">${carPane2()}</div>`;
@@ -8536,7 +8581,7 @@ html.native:not(.glass) .sheet {
   const dB = (v) => v == 10 ? "0" : (v > 10 ? "+" : "\u2212") + Math.abs(v - 10);
   const balT = (v, a, b) => v == 10 ? "Centro" : v < 10 ? a + " " + (10 - v) : b + " " + (v - 10);
   const FPS = { l: [], busy: 0 };
-  const BUILT = { nav: ["nav", "Navigatore"], radio: ["radio", "Musica"], phone: ["phone", "Telefono"], bt: ["bt", "Bluetooth"], mic: ["mic", "Assistente"], car: ["car", "Auto"] };
+  const BUILT = { cal: ["cal", "Calendario"], nav: ["nav", "Navigatore"], radio: ["radio", "Musica"], phone: ["phone", "Telefono"], bt: ["bt", "Bluetooth"], mic: ["mic", "Assistente"], car: ["car", "Auto"] };
   const MAINAPPS = [["YouTube", "#e33", ["com.google.android.youtube"]], ["Music", "#ff1744", ["com.google.android.apps.youtube.music"], "youtube music"], ["Netflix", "#b00", ["com.netflix.mediaclient"]], ["Prime Video", "#00a8e1", ["com.amazon.avod.thirdpartyclient", "com.amazon.amazonvideo.livingroom"], "prime video"], ["Disney+", "#113ccf", ["com.disney.disneyplus"], "disney"], ["HBO Max", "#5822b4", ["com.wbd.stream", "com.hbo.hbonow"], "max"], ["NOW", "#111", ["com.nowtv.it"]], ["DAZN", "#222", ["com.dazn"]], ["RaiPlay", "#0a3d91", ["it.rainet"], "raiplay"], ["TIMVISION", "#1d3f8f", ["it.telecomitalia.timvision", "com.telecomitalia.cubovision"], "timvision"], ["Mediaset", "#2c3e91", ["it.fabbricadigitale.android.videomediaset"], "mediaset"], ["Chrome", "#4285f4", ["com.android.chrome"]], ["Play Store", "#0f9d58", ["com.android.vending"]], ["Radio 105", "#e2001a", [], "105"], ["Impostazioni", "#777", ["com.android.settings"]], ["CarPlay", "#2a2", ["com.zjinnova.zlink"], "zlink"]];
   let APPS = MAINAPPS.map((a) => [a[0], a[1], NATIVE ? null : a[2][0] || "x", null, false]).concat(NATIVE ? [] : [["Waze", "#33c8f5", "x", null, true], ["Podcast", "#8e44ad", "x", null, true], ["Torque Pro", "#c33", "x", null, true], ["Meteo", "#f5a524", "x", null, true]]);
   let appTab = 0;
@@ -8571,7 +8616,7 @@ html.native:not(.glass) .sheet {
     l: { L: 0.296, R: 0.705, F: 0.198, RE: 0.803, MY: 0.428, DS: 0.556, DE: 0.68, TG: 0.7, tx: [0.34, 0.66], hl: [[0.345, 0.232], [0.657, 0.232]], tl: [[0.348, 0.75], [0.654, 0.75]], mi: [[0.28, 0.428], [0.72, 0.428]] }
   };
   let mapY = 0, mapRaf = 0, mapLast = 0;
-  const TITLES = { clima: "Clima", car: "Auto", nav: "Navigatore", radio: "Musica", phone: "Telefono", bt: "Bluetooth", apps: "Applicazioni" };
+  const TITLES = { cal: "Calendario", clima: "Clima", car: "Auto", nav: "Navigatore", radio: "Musica", phone: "Telefono", bt: "Bluetooth", apps: "Applicazioni" };
   const row = (l, v, attr, icn) => `<button class="row" style="width:100%;text-align:left" ${attr || ""}>${icn ? ic(icn, 30) : ""}<span>${l}</span>${v === "T" || v === "F" ? `<i class="tg ${v == "T" ? "on" : ""}"></i>` : `<span class="v">${v || ""}</span>`}</button>`;
   const LIB = { items: null, info: null, art: {}, i: -1, playing: false, pos: 0, dur: 0, t0: 0, tab: "brani", album: null, perm: false, sh: false, rp: false, kind: "a", movies: null, thumb: {}, src: "lib", title: "", artist: "" };
   const fmtMs = (ms) => {
