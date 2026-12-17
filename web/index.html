@@ -3386,7 +3386,9 @@ svg.i {
 }
 .appw.nat .awb {
   flex: 1;
-  background: var(--pane);
+  background: #000;
+  margin: 0 20px 20px;
+  border-radius: 20px;
 }
 @keyframes aw {
   from {
@@ -4932,9 +4934,8 @@ html.native:not(.glass) .sheet {
     render2();
   }, appWinHTML2 = function() {
     if (NATIVE) {
-      if (appFull) return "";
       const a = APPS.find((x) => x[0] == appWin) || [appWin, "#333"];
-      return `<div class="appw nat" id="appw" style="animation:none"><div class="awh">${a[3] ? `<img src="${a[3]}" width="52" height="52" alt="" style="border-radius:12px">` : `<i class="ai" style="background:${a[1]};width:52px;height:52px;font-size:24px">${esc(ini(appWin))}</i>`}<span style="font-size:28px;flex:1">${esc(appWin)}</span><button class="pill" id="awF">${ic("screen", 26)}Tutto schermo</button><button class="x" id="awX" aria-label="Chiudi app">${ic("close", 30)}</button></div><div class="awb"></div></div>`;
+      return `<div class="appw nat ${appFull ? "full" : ""}" id="appw" style="animation:none"><div class="awh"><i class="ai" style="background:${appCol(appWin) || a[1]};width:52px;height:52px;font-size:24px">${esc(ini(appWin))}</i><span style="font-size:28px;flex:1">${esc(appWin)}</span><button class="pill" id="awF">${ic(appFull ? "back" : "screen", 26)}${appFull ? "Riduci" : "Tutto schermo"}</button><button class="x" id="awX" aria-label="Chiudi app">${ic("close", 30)}</button></div><div class="awb"></div></div>`;
     }
     const c = appCol(appWin);
     const an2 = appWin !== appWinHTML2.last;
