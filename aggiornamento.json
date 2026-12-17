@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612172305,
+  "v": 202612172309,
   "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/main/web/index.html",
-  "size": 933689
+  "size": 933905
  },
- "note": "Ricerca stazioni con AF/TA spenti in automatico"
+ "note": "Registro delle frecce"
 }

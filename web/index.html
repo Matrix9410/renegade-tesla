@@ -5288,6 +5288,7 @@ html.native:not(.glass) .sheet {
     if (S.allSt && S.allSt.length) ST = S.allSt.map(([f, n]) => [+f, nm(f) || n || ""]).sort((a, b) => a[0] - b[0]);
     else if (NATIVE) ST = Object.entries(S.seen).map(([f, n]) => [+f, n]).sort((a, b) => a[0] - b[0]);
   }, step2 = function(d) {
+    NAT("log", "frecce: tasto " + (d > 0 ? "avanti" : "indietro") + " con sorgente " + S.src);
     if (S.src == "lib" || S.src == "usb") return libStep2(d);
     if (S.src != "radio") {
       if (NATIVE) NAT("media", d > 0 ? "next" : "prev");
@@ -5305,6 +5306,7 @@ html.native:not(.glass) .sheet {
       i = d > 0 ? p.findIndex((f) => f > r.freq) : p.length - 1 - [...p].reverse().findIndex((f) => f < r.freq);
       if (i < 0 || i >= n) i = d > 0 ? 0 : n - 1;
     } else i = ((i + d) % n + n) % n;
+    NAT("log", `frecce: ${d > 0 ? "avanti" : "indietro"} da ${r.freq} a ${p[i]} (${i + 1} di ${n}, sorgente ${S.src})`);
     r.freq = p[i];
     r.on = true;
     NS.radioLocal = Date.now();
