@@ -8345,7 +8345,7 @@ html.native:not(.glass) .sheet {
           NAT("log", "mappa: " + m);
         });
         GLM.on("load", () => {
-          if (NATIVE && S.sw.b3d !== true) {
+          if (NATIVE && S.sw.b3d === false) {
             try {
               GLM.getStyle().layers.filter((l) => l.type == "fill-extrusion").forEach((l) => GLM.setLayoutProperty(l.id, "visibility", "none"));
             } catch (_) {
