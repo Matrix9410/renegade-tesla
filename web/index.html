@@ -619,6 +619,7 @@ button {
 <div id="wrap"><div><div id="unit"><div id="vp"><div id="s"></div></div>
 <div id="keys"><button data-k="home">HOME</button><button data-k="back">INDIETRO</button><button data-k="nav">NAVIGATORE</button><button data-k="prev">⏮</button><button class="knob" data-k="knob" aria-label="Manopola" title="Rotella: volume · clic: App · tieni premuto: Assistente"></button><button data-k="next">⏭</button><button data-k="bt">BT</button><button data-k="fm">FM</button><button class="knob" data-k="circle" style="width:40px;min-width:40px;height:40px;background:#202124;border:2px solid #3a3b3f" aria-label="Muto" title="Muto"></button><small>Tasti fisici: tocco breve e pressione lunga · manopola: rotella del mouse</small></div></div></div>
 <aside id="side"><h2>Simulazione</h2><p>Fingi di guidare: lo schermo reagisce come in auto.</p>
+<h3>Avvisi</h3><div class="bt"><button id="simNtf">Prova un avviso</button></div>
 <h3>Tema</h3><div class="bt"><button data-th="0">Automatico</button><button data-th="1">Scuro</button><button data-th="2">Chiaro</button></div>
 <h3>Guida</h3><label>Velocità <input id="spd" type="range" min="0" max="140" value="0"><output id="spdo">0 km/h</output></label>
 <label><input id="navon" type="checkbox"> Navigazione in corso</label>
@@ -4470,7 +4471,7 @@ html.native:not(.glass) .sheet {
     const sh = nm ? w.length <= 6 ? w : w.split(/\s+/).map((x) => x[0]).join("").slice(0, 4) : fmt(f || 0);
     return `<span class="lg" style="width:${z}px;height:${z}px;background:linear-gradient(145deg,${c},${c}aa);font-size:${Math.round(z * (sh.length <= 3 ? 0.36 : sh.length <= 5 ? 0.26 : 0.2))}px;border-radius:${Math.round(z * 0.22)}px">${esc(sh)}</span>`;
   }, ntfKind2 = function(t) {
-    return /autovelox/i.test(t) ? ["camera", "#e5484d"] : /aggiorn/i.test(t) ? ["save", "#3e8bff"] : /(non |errore|impossibil|manca|nessun|niente|scadut|spent|solo )/i.test(t) ? ["info", "#f5a524"] : ["check", "#30a46c"];
+    return /autovelox/i.test(t) ? ["camera", "#e5484d"] : /aggiorn/i.test(t) ? ["save", "#3e8bff"] : /(non |errore|impossibil|manca|nessun|niente|scadut|spent|solo |bass[oa] )/i.test(t) ? ["info", "#f5a524"] : ["check", "#30a46c"];
   }, ntfAgo2 = function(ts) {
     const m = Math.round((Date.now() - ts) / 6e4);
     return m < 1 ? "ora" : m < 60 ? m + " min fa" : new Date(ts).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
@@ -10156,5 +10157,13 @@ html.native:not(.glass) .sheet {
   if (S.sw.welcome && !NATIVE) boot();
   if (NATIVE) NAT("log", "interfaccia disegnata, scala " + (vp.clientWidth / 1920).toFixed(2) + " vp " + vp.clientWidth + "x" + vp.clientHeight);
   if (NATIVE) NAT("ready");
+}
+{
+  const DEMO = ["Stazione salvata: RTL 102.5", "Autovelox tra 400 m: limite 50", "Aggiornamento pronto: nuova versione scaricata", "Telefono collegato: iPhone", "Carburante basso: autonomia 60 km", "Nessuna rete: la mappa usa i dati salvati"];
+  let di = 0;
+  const bn = document.getElementById("simNtf");
+  if (bn) bn.onclick = () => {
+    toast(DEMO[di++ % DEMO.length]);
+  };
 }
 </script></body></html>
