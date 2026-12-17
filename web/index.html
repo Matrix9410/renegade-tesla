@@ -1372,6 +1372,169 @@ html.native.glass .nbox {
   -webkit-backdrop-filter: blur(12px) !important;
   backdrop-filter: blur(12px) !important;
 }
+.aug {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 6px 0 10px;
+}
+.auc {
+  background: var(--hair);
+  border-radius: 22px;
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.auh {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+.auh small {
+  font-size: 18px;
+  color: var(--mu);
+  font-weight: 400;
+}
+.eqp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.eqp button {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 23px;
+  font-size: 19px;
+  color: var(--mu);
+  background: var(--card) !important;
+}
+.eqp button.on {
+  background: var(--tx) !important;
+  color: var(--bg);
+}
+.eqv {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  height: 330px;
+  gap: 10px;
+}
+.eqscale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 0 40px;
+  font-size: 15px;
+  color: var(--mu);
+  text-align: right;
+}
+.eqc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.eqc b {
+  font-size: 22px;
+  font-weight: 500;
+  min-height: 28px;
+}
+.eqc span {
+  font-size: 19px;
+  color: var(--mu);
+}
+.eqs {
+  position: relative;
+  flex: 1;
+  width: 64px;
+  border-radius: 32px;
+  background: var(--card);
+  cursor: pointer;
+  touch-action: none;
+}
+.eqz {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  height: 2px;
+  background: var(--bd);
+}
+.eqf {
+  position: absolute;
+  left: 26px;
+  width: 12px;
+  border-radius: 6px;
+  background: #3e8bff;
+}
+.eqs u {
+  position: absolute;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 -22px -22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .333);
+  transition: transform .15s;
+}
+.eqs.drag u {
+  transform: scale(1.12);
+}
+.bpad {
+  position: relative;
+  height: 330px;
+  border-radius: 18px;
+  background: var(--card);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+.bpad img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 150%;
+  transform: translate(-50%, -50%);
+  opacity: .55;
+  pointer-events: none;
+}
+.bgx,
+.bgy {
+  position: absolute;
+  background: var(--bd);
+  pointer-events: none;
+}
+.bgx {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+.bgy {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+.bdot {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: #3e8bff;
+  box-shadow: 0 0 0 10px rgba(62, 139, 255, .2), 0 4px 14px rgba(0, 0, 0, .4);
+  transition: left .12s, top .12s;
+}
+.bpad.drag .bdot {
+  transition: none;
+}
 .klr {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -4636,13 +4799,22 @@ html.native:not(.glass) .sheet {
     if (!(r >= 0)) r = S.rdsLoc == null ? 96 : S.rdsLoc;
     return (r & bit) == bit;
   }, audioHTML2 = function() {
-    const a = AU2();
-    return `<div class="lab">DOVE SI SENTE MEGLIO</div><div class="seg" style="margin-bottom:6px">${[["all", "Tutti"], ["drv", "Guidatore"], ["pas", "Passeggero"]].map(([k, l]) => `<button data-aprof="${k}" class="${a.prof == k ? "on" : ""}">${l}</button>`).join("")}</div>
- <p style="color:var(--mu);font-size:18px;margin:2px 6px 10px">Sposta il suono verso chi ascolta: \xABPasseggero\xBB \xE8 comodo quando guarda un film.</p>
- <div class="lab">TONI</div>${sl2("bass", a.bass, 1, 19, "Bassi", "", dB(a.bass))}${sl2("mid", a.mid, 1, 19, "Medi", "", dB(a.mid))}${sl2("treble", a.treble, 1, 19, "Alti", "", dB(a.treble))}
- <div class="lab">BILANCIAMENTO</div>${sl2("bal", a.bal, 1, 19, "Sin", "Des", balT(a.bal, "Sin", "Des"))}${sl2("fad", a.fad, 1, 19, "Dav", "Die", balT(a.fad, "Dav", "Die"))}
+    const a = AU2(), pr = EQP.find((x) => x[2] == a.bass && x[3] == a.mid && x[4] == a.treble), pos = (v) => ((v - 1) / 18 * 100).toFixed(1);
+    const eq = (k) => {
+      const v = a[k], p = (v - 1) / 18 * 100;
+      return `<div class="eqc"><b id="v_${k}">${dB(v)}</b><div class="eqs" data-eq="${k}"><i class="eqz"></i><i class="eqf" style="${v >= 10 ? `bottom:50%;height:${p - 50}%` : `top:50%;height:${50 - p}%`}"></i><u style="bottom:${p}%"></u></div><span>${EQN[k]}</span></div>`;
+    };
+    const img = (light ? CI.l : CI.d).src;
+    return `<div class="aug">
+ <div class="auc"><div class="auh">Equalizzatore</div>
+  <div class="eqp">${EQP.map((x) => `<button data-eqp="${x[0]}" class="${pr && pr[0] == x[0] ? "on" : ""}">${x[1]}</button>`).join("")}${pr ? "" : '<button class="on" style="pointer-events:none">Personalizzato</button>'}</div>
+  <div class="eqv"><div class="eqscale"><span>+9</span><span>0</span><span>\u22129</span></div>${eq("bass")}${eq("mid")}${eq("treble")}</div></div>
+ <div class="auc"><div class="auh">Posizione di ascolto<span style="flex:1"></span><small id="bpt">${a.bal == 10 && a.fad == 10 ? "Al centro" : balT(a.bal, "Sin", "Des") + " \xB7 " + balT(a.fad, "Dav", "Die")}</small></div>
+  <div class="bpad" id="bpad"><img src="${img}" alt=""><i class="bgx"></i><i class="bgy"></i><i class="bdot" style="left:${pos(a.bal)}%;top:${pos(a.fad)}%"></i></div>
+  <div class="seg" style="margin-top:14px">${[["all", "Tutti"], ["drv", "Guidatore"], ["pas", "Passeggero"]].map(([k, l]) => `<button data-aprof="${k}" class="${a.prof == k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+ </div>
  <div class="lab">VOLUME CON LA VELOCIT\xC0</div><div class="seg">${["Spento", "Poco", "Medio", "Molto"].map((l, i) => `<button data-aspd="${i}" class="${a.spd == i ? "on" : ""}">${l}</button>`).join("")}</div>
- <p style="color:var(--mu);font-size:18px;margin:4px 6px 10px">Alza il volume quando vai forte e lo riabbassa quando rallenti, per coprire il rumore della strada.</p>
+ <p style="color:var(--mu);font-size:18px;margin:6px 6px 12px">Alza un po' il volume quando vai forte, per coprire il rumore della strada.</p>
  ${row("Riporta tutto al centro", "Azzera", 'id="aurst"', "rst")}`;
   }, radioSetHTML2 = function() {
     return `<div class="lab">RICEZIONE</div>${row("Segui la stazione (AF)", rdsOn2(64) ? "T" : "F", 'id="raf"', "radio")}<p style="color:var(--mu);font-size:18px;margin:-2px 6px 8px">Quando cambi zona la radio passa da sola al ripetitore che si sente meglio della stessa stazione.</p>
@@ -4659,16 +4831,24 @@ html.native:not(.glass) .sheet {
       scanStart2();
     });
     const a = AU2();
-    b.querySelectorAll("[data-sl]").forEach((el) => {
-      const k = el.dataset.sl, mn = +el.dataset.min, mx = +el.dataset.max;
+    b.querySelectorAll("[data-eq]").forEach((el) => {
+      const k = el.dataset.eq;
       const setv = (e) => {
-        const r = el.getBoundingClientRect(), v = Math.max(mn, Math.min(mx, Math.round(mn + (e.clientX - r.left) / r.width * (mx - mn))));
+        const r = el.getBoundingClientRect(), v = Math.max(1, Math.min(19, Math.round(1 + (r.bottom - e.clientY) / r.height * 18)));
         if (v === a[k]) return;
         a[k] = v;
-        const p = (v - mn) / (mx - mn) * 100;
-        el.querySelector("i").style.width = p + "%";
-        el.querySelector("u").style.left = p + "%";
-        b.querySelector("#v_" + k).textContent = k == "bal" ? balT(v, "Sin", "Des") : k == "fad" ? balT(v, "Dav", "Die") : dB(v);
+        const p = (v - 1) / 18 * 100, f = el.querySelector(".eqf");
+        el.querySelector("u").style.bottom = p + "%";
+        if (v >= 10) {
+          f.style.top = "";
+          f.style.bottom = "50%";
+          f.style.height = p - 50 + "%";
+        } else {
+          f.style.bottom = "";
+          f.style.top = "50%";
+          f.style.height = 50 - p + "%";
+        }
+        b.querySelector("#v_" + k).textContent = dB(v);
         auSend2(k, v);
       };
       el.addEventListener("pointerdown", (e) => {
@@ -4682,10 +4862,47 @@ html.native:not(.glass) .sheet {
       });
       el.addEventListener("pointerup", () => {
         el.classList.remove("drag");
-        if (k == "bal" || k == "fad") a.prof = "";
         save();
+        fillSheet2();
       });
     });
+    b.querySelectorAll("[data-eqp]").forEach((x) => x.onclick = () => {
+      const p = EQP.find((y) => y[0] == x.dataset.eqp);
+      [a.bass, a.mid, a.treble] = [p[2], p[3], p[4]];
+      ["bass", "mid", "treble"].forEach((k) => auSend2(k, a[k]));
+      save();
+      fillSheet2();
+    });
+    const bp = b.querySelector("#bpad");
+    if (bp) {
+      const setp = (e) => {
+        const r = bp.getBoundingClientRect(), bal = Math.max(1, Math.min(19, Math.round(1 + (e.clientX - r.left) / r.width * 18))), fad = Math.max(1, Math.min(19, Math.round(1 + (e.clientY - r.top) / r.height * 18)));
+        if (bal === a.bal && fad === a.fad) return;
+        a.bal = bal;
+        a.fad = fad;
+        a.prof = "";
+        const d = bp.querySelector(".bdot");
+        d.style.left = (bal - 1) / 18 * 100 + "%";
+        d.style.top = (fad - 1) / 18 * 100 + "%";
+        b.querySelector("#bpt").textContent = bal == 10 && fad == 10 ? "Al centro" : balT(bal, "Sin", "Des") + " \xB7 " + balT(fad, "Dav", "Die");
+        auSend2("bal", bal);
+        auSend2("fad", fad);
+      };
+      bp.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        bp.setPointerCapture(e.pointerId);
+        bp.classList.add("drag");
+        setp(e);
+      });
+      bp.addEventListener("pointermove", (e) => {
+        if (bp.classList.contains("drag")) setp(e);
+      });
+      bp.addEventListener("pointerup", () => {
+        bp.classList.remove("drag");
+        save();
+        fillSheet2();
+      });
+    }
     b.querySelectorAll("[data-aprof]").forEach((x) => x.onclick = () => {
       a.prof = x.dataset.aprof;
       Object.assign(a, { all: { bal: 10, fad: 10 }, drv: { bal: 7, fad: 8 }, pas: { bal: 14, fad: 9 } }[a.prof]);
@@ -8899,6 +9116,8 @@ html.native:not(.glass) .sheet {
   const AUW = { bass: 5, mid: 7, treble: 6, bal: 4, fad: 3 };
   const dB = (v) => v == 10 ? "0" : (v > 10 ? "+" : "\u2212") + Math.abs(v - 10);
   const balT = (v, a, b) => v == 10 ? "Centro" : v < 10 ? a + " " + (10 - v) : b + " " + (v - 10);
+  const EQP = [["neutro", "Neutro", 10, 10, 10], ["bassi", "Pi\xF9 bassi", 14, 10, 11], ["voce", "Voce", 9, 13, 12], ["brillante", "Brillante", 11, 10, 14], ["notte", "Morbido", 12, 10, 8]];
+  const EQN = { bass: "Bassi", mid: "Medi", treble: "Alti" };
   const ICS = { busy: 0, err: "" };
   async function icsSync(manual) {
     const u = icsGet2();
