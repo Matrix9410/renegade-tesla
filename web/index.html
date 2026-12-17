@@ -5529,6 +5529,15 @@ html.native:not(.glass) .sheet {
     NS.radioLocal = Date.now();
     save();
     refreshMedia2();
+    if (NATIVE) {
+      const f = r.freq;
+      [600, 1400].forEach((ms) => setTimeout(() => {
+        if (Math.abs(S.radio.freq - f) < 0.01) {
+          NS.radioLocal = Date.now();
+          NAT("radioSet", true, f);
+        }
+      }, ms));
+    }
     if (sheet == "radio" && S.src == "radio" && S.rtab == "all") fillSheet2();
   }, scanStart2 = function() {
     if (SCAN.on) return;
