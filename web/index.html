@@ -5317,7 +5317,9 @@ html.native:not(.glass) .sheet {
     S.rtab = "all";
     if (sheet == "radio") fillSheet2();
     if (NATIVE) {
-      NAT("radioScan", true);
+      NAT("rdsSet", 1, false);
+      NAT("rdsSet", 0, false);
+      setTimeout(() => NAT("radioScan", true), 400);
       return;
     }
     let k = 0;
@@ -5364,6 +5366,12 @@ html.native:not(.glass) .sheet {
         S.allAt = Date.now();
         rebuildST2();
         save();
+      }
+      if (NATIVE) {
+        setTimeout(() => {
+          NAT("rdsSet", 0, rdsOn2(64));
+          NAT("rdsSet", 1, rdsOn2(32));
+        }, 1200);
       }
       toast2(e.st == "err" ? e.msg || "Ricerca non riuscita" : L2.length < 3 && old.length ? `Trovate solo ${L2.length} stazioni: ho tenuto anche quelle di prima` : e.cancel ? "Ricerca interrotta" : `Trovate ${L2.length} stazioni`);
     }
