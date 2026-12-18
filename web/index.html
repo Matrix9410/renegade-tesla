@@ -4773,6 +4773,8 @@ html.native:not(.glass) .sheet {
       if (b.classList.contains("open")) b.style.height = 84 + b.querySelector(".nbx").scrollHeight + "px";
     };
     const open = (v) => {
+      NBS.open = v;
+      if (!v) NBS.q = "";
       b.classList.toggle("open", v);
       b.style.height = v ? "" : "";
       fit();
@@ -4826,6 +4828,7 @@ html.native:not(.glass) .sheet {
       });
     });
     b.querySelector("#nbq").addEventListener("input", (e) => {
+      NBS.q = e.target.value;
       nbt();
       const q = e.target.value.toLowerCase();
       b.querySelectorAll(".nbr").forEach((r) => r.style.display = !q || r.textContent.toLowerCase().includes(q) ? "" : "none");
@@ -4858,10 +4861,21 @@ html.native:not(.glass) .sheet {
     });
     b.addEventListener("click", (e) => e.stopPropagation());
     s.addEventListener("click", () => {
+      if (!b.isConnected) return;
+      NBS.open = false;
+      NBS.q = "";
       b.classList.remove("open");
       b.style.height = "";
       nbt();
     }, { once: true });
+    if (NBS.open) {
+      const q = b.querySelector("#nbq");
+      q.value = NBS.q;
+      b.classList.add("open");
+      fit();
+      nbt();
+      q.focus({ preventScroll: true });
+    }
   }, carAlt2 = function() {
     return CAR.door.some((x) => x) ? "door" : CAR.trunk ? "trunk" : "";
   }, drawPark2 = function() {
@@ -7395,6 +7409,8 @@ html.native:not(.glass) .sheet {
     setTimeout(() => o.remove(), 250);
     if (sheet == "radio" && S.src == "lib" && LIB.kind == "v") libUpd2(true);
   }, go2 = function(e) {
+    NBS.open = false;
+    NBS.q = "";
     let d = typeof e == "string" ? e : e && e.currentTarget && e.currentTarget.dataset.dest || "";
     if (!d && e && e.currentTarget) d = e.currentTarget.textContent.trim();
     planOpen2(d);
@@ -9560,6 +9576,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
+  const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
   let pRaf = 0, pLast = 0;
