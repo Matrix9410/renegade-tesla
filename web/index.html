@@ -2638,16 +2638,18 @@ html.native.glass .nbox {
   right: 28px;
   bottom: 132px;
   z-index: 40;
-  width: 330px;
+  width: 96px;
   display: flex;
+  flex-direction: column-reverse;
   align-items: center;
   gap: 16px;
-  padding: 18px 22px;
-  border-radius: 22px;
+  padding: 20px 0 18px;
+  border-radius: 26px;
+  transform-origin: 50% 100%;
   background: var(--sheetg,var(--glass));
   box-shadow: 0 14px 34px rgba(0, 0, 0, .2), inset 0 0 0 1px var(--hair,#0001);
   opacity: 0;
-  transform: translateY(12px) scale(.96);
+  transform: translateY(16px) scale(.96);
   transition: opacity .25s, transform .25s;
   pointer-events: none;
 }
@@ -2656,23 +2658,29 @@ html.native.glass .nbox {
   transform: none;
 }
 .vpop .vt {
-  flex: 1;
-  height: 8px;
-  border-radius: 4px;
+  width: 10px;
+  height: 300px;
+  border-radius: 5px;
   background: var(--bd);
   overflow: hidden;
+  display: flex;
+  align-items: flex-end;
 }
 .vpop .vf {
-  height: 100%;
-  border-radius: 4px;
+  width: 100%;
+  height: 0;
+  border-radius: 5px;
   background: var(--tx);
-  transition: width .2s;
+  transition: height .2s;
 }
 .vpop b {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 500;
-  min-width: 40px;
-  text-align: right;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.vpop.mut b {
+  font-size: 18px;
 }
 .vpop.mut b,
 .vpop.mut .vi,
@@ -6013,7 +6021,7 @@ html.native:not(.glass) .sheet {
     }
     p.classList.toggle("mut", MUTED);
     p.querySelector(".vi").innerHTML = ic(MUTED ? "volx" : "vol", 30);
-    p.querySelector(".vf").style.width = (MUTED ? 0 : vol / VM * 100) + "%";
+    p.querySelector(".vf").style.height = (MUTED ? 0 : vol / VM * 100) + "%";
     p.querySelector("b").textContent = MUTED ? "Muto" : vol;
     p.classList.add("on");
     const vi = s.querySelector("#vic");
