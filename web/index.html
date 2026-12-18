@@ -9381,14 +9381,17 @@ html.native:not(.glass) .sheet {
           const g = Math.max(6, S.goodVol || 10);
           VG.lastFix = Date.now();
           NAT("log", "volume caduto da solo a " + vol + ": lo riporto a " + g);
-          let n = g - vol;
-          const up = () => {
-            if (n-- > 0 && AI.st == "off") {
-              NAT("vol", 1);
-              setTimeout(up, 60);
-            }
-          };
-          up();
+          if (window.Car && Car.volSetMcu) NAT("volSetMcu", g);
+          else {
+            let n = g - vol;
+            const up = () => {
+              if (n-- > 0 && AI.st == "off") {
+                NAT("vol", 1);
+                setTimeout(up, 60);
+              }
+            };
+            up();
+          }
         }
       }, 3e3);
     }
@@ -9674,7 +9677,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
-  const WEBV = "202612181621";
+  const WEBV = "202612181637";
   const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
