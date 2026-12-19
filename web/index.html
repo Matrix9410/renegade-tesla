@@ -9487,9 +9487,7 @@ html.native:not(.glass) .sheet {
  ${S0.on ? `<p style="color:var(--mu);font-size:19px;margin:-2px 6px 14px">Visibile come <b style="color:var(--tx);font-weight:500">${esc(S0.name || "autoradio")}</b></p>
  <div class="lab">I MIEI DISPOSITIVI</div>${P2.length ? P2.map((d) => btDevRow2(d, true)).join("") : '<p style="color:var(--mu);font-size:20px;margin:6px">Nessun dispositivo associato.</p>'}
  <div class="lab" style="display:flex;align-items:center">ALTRI DISPOSITIVI<span style="flex:1"></span><button class="pill" id="btsc" style="min-height:52px;font-size:19px">${S0.scan ? '<i class="btspin"></i>Ricerca\u2026 \xB7 Ferma' : "Cerca"}</button></div>
- ${F.length ? F.map((d) => btDevRow2(d, false)).join("") : `<p style="color:var(--mu);font-size:20px;margin:6px">${S0.scan ? "Cerco i dispositivi qui vicino\u2026 Sul telefono apri Impostazioni \u203A Bluetooth." : "Tocca Cerca per associare un nuovo telefono."}</p>`}
- <div class="lab">MUSICA DAL TELEFONO</div>${row(esc(M && M.title ? M.title + (M.artist ? " \xB7 " + M.artist : "") : NATIVE ? "Nessun brano" : "Blinding Lights \xB7 The Weeknd"), M && M.playing || !NATIVE && playing ? "In riproduzione" : "In pausa", 'id="btp"', "music")}` : ""}
- <div class="lab">ALTRO</div>${row("App Bluetooth originale", "Apri", 'id="obt"', "bt")}</div>`;
+ ${F.length ? F.map((d) => btDevRow2(d, false)).join("") : `<p style="color:var(--mu);font-size:20px;margin:6px">${S0.scan ? "Cerco i dispositivi qui vicino\u2026 Sul telefono apri Impostazioni \u203A Bluetooth." : "Tocca Cerca per associare un nuovo telefono."}</p>`}` : ""}</div>`;
     const q = (x, f) => {
       const e = b.querySelector(x);
       if (e) e.onclick = f;
@@ -9868,7 +9866,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
-  const WEBV = "202612192336";
+  const WEBV = "202612192347";
   const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
