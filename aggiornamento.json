@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612192332,
-  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/2475b68c11f6ebc6dc73fcafed2d5e84570d082a/web/index.html",
-  "size": 968773
+  "v": 202612192336,
+  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/8f7497bf8a92a19ac940e8ef7b137fcfa6755c99/web/index.html",
+  "size": 968822
  },
- "note": "Stato internet in Sistema"
+ "note": "GPS: niente ritardo"
 }
