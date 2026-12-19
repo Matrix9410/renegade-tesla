@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612192336,
-  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/8f7497bf8a92a19ac940e8ef7b137fcfa6755c99/web/index.html",
-  "size": 968822
+  "v": 202612192347,
+  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/0ce876fc086ba2cc7045224738e87e0c70e2adf4/web/index.html",
+  "size": 968460
  },
- "note": "GPS: niente ritardo"
+ "note": "Bluetooth: solo dispositivi"
 }
