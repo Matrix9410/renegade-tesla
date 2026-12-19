@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612192347,
-  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/0ce876fc086ba2cc7045224738e87e0c70e2adf4/web/index.html",
-  "size": 968460
+  "v": 202612192350,
+  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/6e0c72920550a05db657359ce89f254d54c37d24/web/index.html",
+  "size": 968542
  },
- "note": "Bluetooth: solo dispositivi"
+ "note": "Volume: tolta la regolazione con la velocita; GPS; vista Tesla"
 }
