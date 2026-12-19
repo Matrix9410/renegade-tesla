@@ -9304,11 +9304,11 @@ html.native:not(.glass) .sheet {
     const dt = Math.min(0.1, Math.max(0, (now - MA.last) / 1e3));
     MA.last = now;
     const F = MA.fix;
-    const ad = Math.min(1.5, (now - F.t) / 1e3), run = F.v * ad, K = 111320, c = Math.cos(F.lat * Math.PI / 180), br = F.brg * Math.PI / 180;
+    const ad = Math.min(1.5, (now - F.t) / 1e3) + (F.v > 1.5 ? GPSLEAD : 0), run = F.v * ad, K = 111320, c = Math.cos(F.lat * Math.PI / 180), br = F.brg * Math.PI / 180;
     const ar = F.ln ? alongRoad2(F, run) : null;
     const tgt = ar ? [ar.lat, ar.lon] : [F.lat + Math.cos(br) * run / K, F.lon + Math.sin(br) * run / (K * c)];
     if (ar && run > 1) MA.brgT = ar.brg;
-    const kp = 1 - Math.exp(-dt / 0.22);
+    const kp = 1 - Math.exp(-dt / 0.12);
     MA.cur = [MA.cur[0] + (tgt[0] - MA.cur[0]) * kp, MA.cur[1] + (tgt[1] - MA.cur[1]) * kp];
     const db = angD(MA.brgT, MA.brg);
     MA.brg = (MA.brg + db * (1 - Math.exp(-dt / 0.45)) + 360) % 360;
@@ -9868,7 +9868,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
-  const WEBV = "202612192332";
+  const WEBV = "202612192336";
   const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
@@ -10358,6 +10358,7 @@ html.native:not(.glass) .sheet {
     const r = NS.lat && GLM ? snapPos2(NS.lat, NS.lon, NS.brg, true) : null;
     return { L: GLM ? roadLayers2().length : -1, d: r && Math.round(r.d * 10) / 10, road: SNAP.road, brg: MA && +MA.brg.toFixed(1), gps: NS.brg };
   };
+  const GPSLEAD = 1;
   async function goodbye() {
     closeOv2();
     const acc = light ? "#8A6A33" : "#C9A96E", tx = light ? "#16181D" : "#F2F2F0", bg = light ? "#f3f3f4" : "#000";
