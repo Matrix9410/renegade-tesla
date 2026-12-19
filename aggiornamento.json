@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612182106,
-  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/249ff3671ba6ef93d4e249b8037e0b3d8f5da426/web/index.html",
-  "size": 959438
+  "v": 202612190107,
+  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/234ae39f233015fd2fab6f6536b54993e127b96f/web/index.html",
+  "size": 959790
  },
- "note": "Volume: niente rialzo automatico"
+ "note": "Strisce corsia come Tesla, riavvia autoradio"
 }
