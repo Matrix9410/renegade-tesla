@@ -845,20 +845,20 @@ svg.i {
   transition: transform .9s cubic-bezier(.2, .8, .2, 1);
 }
 #car.tilt {
-  transform: perspective(900px) translateY(105px) rotateX(50deg) scale(1.12, 1.25);
+  transform: perspective(650px) translateY(70px) rotateX(60deg) scale(.95, 1.4);
 }
 .L .pg:first-child:has(#car) {
   overflow: hidden;
   -webkit-mask-image:
     linear-gradient(
       transparent 0,
-      transparent 250px,
-      #000 420px);
+      transparent 170px,
+      #000 330px);
   mask-image:
     linear-gradient(
       transparent 0,
-      transparent 250px,
-      #000 420px);
+      transparent 170px,
+      #000 330px);
 }
 .prnd {
   display: flex;
@@ -6147,8 +6147,8 @@ html.native:not(.glass) .sheet {
       g.strokeStyle = lc;
       g.lineWidth = 6;
       g.lineCap = "butt";
-      g.setLineDash([135, 225]);
-      g.lineDashOffset = -A.road * 30;
+      g.setLineDash([81, 135]);
+      g.lineDashOffset = -A.road * 18;
       for (const x of lx) {
         g.beginPath();
         g.moveTo(x, 0);
@@ -9273,7 +9273,7 @@ html.native:not(.glass) .sheet {
       if (mov) brg = sn.brg;
       SNAP.road = sn.road;
     } else SNAP.road = null;
-    const fix = { lat, lon, t: now, v: mov ? Math.max(0, speed) / 3.6 : 0, brg: brg == null ? MA ? MA.brgT : 0 : brg, ln: sn && mov ? sn.ln : null, ix: sn ? sn.ix : 0, dir: sn ? sn.dir : 1 };
+    const fix = { lat, lon, t: now - Math.min(2500, NS.gpsAge || 0), v: mov ? Math.max(0, speed) / 3.6 : 0, brg: brg == null ? MA ? MA.brgT : 0 : brg, ln: sn && mov ? sn.ln : null, ix: sn ? sn.ix : 0, dir: sn ? sn.dir : 1 };
     if (!MA) {
       MA = { cur: [lat, lon], brg: fix.brg, brgT: fix.brg, fix, last: now, run: false, pit: 50 };
     } else {
@@ -9304,7 +9304,7 @@ html.native:not(.glass) .sheet {
     const dt = Math.min(0.1, Math.max(0, (now - MA.last) / 1e3));
     MA.last = now;
     const F = MA.fix;
-    const ad = Math.min(1.5, (now - F.t) / 1e3) + (F.v > 1.5 ? GPSLEAD : 0), run = F.v * ad, K = 111320, c = Math.cos(F.lat * Math.PI / 180), br = F.brg * Math.PI / 180;
+    const ad = Math.min(3, (now - F.t) / 1e3 + (F.v > 1.5 ? NS.gpsAge != null ? GPSLEAD : 1 : 0)), run = F.v * ad, K = 111320, c = Math.cos(F.lat * Math.PI / 180), br = F.brg * Math.PI / 180;
     const ar = F.ln ? alongRoad2(F, run) : null;
     const tgt = ar ? [ar.lat, ar.lon] : [F.lat + Math.cos(br) * run / K, F.lon + Math.sin(br) * run / (K * c)];
     if (ar && run > 1) MA.brgT = ar.brg;
@@ -9866,7 +9866,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
-  const WEBV = "202612192347";
+  const WEBV = "202612192350";
   const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
@@ -10356,7 +10356,7 @@ html.native:not(.glass) .sheet {
     const r = NS.lat && GLM ? snapPos2(NS.lat, NS.lon, NS.brg, true) : null;
     return { L: GLM ? roadLayers2().length : -1, d: r && Math.round(r.d * 10) / 10, road: SNAP.road, brg: MA && +MA.brg.toFixed(1), gps: NS.brg };
   };
-  const GPSLEAD = 1;
+  const GPSLEAD = 0.6;
   async function goodbye() {
     closeOv2();
     const acc = light ? "#8A6A33" : "#C9A96E", tx = light ? "#16181D" : "#F2F2F0", bg = light ? "#f3f3f4" : "#000";
@@ -10468,6 +10468,7 @@ html.native:not(.glass) .sheet {
         }
         case "gps": {
           const was = isPark();
+          NS.gpsAge = e.age;
           NS.lat = e.lat;
           NS.lon = e.lon;
           NS.brg = e.brg;
