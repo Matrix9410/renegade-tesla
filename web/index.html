@@ -6125,8 +6125,7 @@ html.native:not(.glass) .sheet {
       const tv = speed >= 1 ? speed : 0;
       A.rv += (tv - A.rv) * (1 - Math.exp(-dt / 400));
       if (A.rv < 0.3 && tv == 0) A.rv = 0;
-      const PX = iw * (G.RE - G.F) * bh / bw / 4.3 * 0.4;
-      A.road = ((A.road + (CAR.reverse ? -1 : 1) * A.rv / 3.6 * PX * dt / 1e3) % 180 + 180) % 180;
+      A.road = ((A.road + (CAR.reverse ? -1 : 1) * A.rv / 3.6 * dt / 1e3) % 12 + 12) % 12;
       const lx = [X(G.L) - cw * 0.42, X(G.R) + cw * 0.42], ra = Math.min(1, 0.55 + A.rv / 60);
       const fade = g.createLinearGradient(0, 120, 0, h - 60);
       fade.addColorStop(0, pcs(1));
@@ -6139,16 +6138,12 @@ html.native:not(.glass) .sheet {
       asf.addColorStop(0.75, `rgba(${ac},${light ? 0.035 : 0.03})`);
       asf.addColorStop(1, `rgba(${ac},0)`);
       g.save();
-      const lc = light ? `rgba(96,100,108,${0.42 * ra})` : `rgba(236,239,243,${0.32 * ra})`;
+      const lc = light ? `rgba(112,116,124,${0.6 * ra})` : `rgba(240,242,245,${0.55 * ra})`;
       g.strokeStyle = lc;
-      g.lineWidth = 3.5;
+      g.lineWidth = 6;
       g.lineCap = "butt";
-      g.setLineDash([70, 110]);
-      g.lineDashOffset = -A.road;
-      if (!light) {
-        g.shadowColor = lc;
-        g.shadowBlur = 6;
-      }
+      g.setLineDash([135, 225]);
+      g.lineDashOffset = -A.road * 30;
       for (const x of lx) {
         g.beginPath();
         g.moveTo(x, 0);
@@ -6157,7 +6152,8 @@ html.native:not(.glass) .sheet {
       }
       const lw = lx[1] - lx[0];
       g.setLineDash([]);
-      g.globalAlpha = 0.55;
+      g.globalAlpha = 0.85;
+      g.lineWidth = 5;
       for (const x of [lx[0] - lw * 0.95, lx[1] + lw * 0.95]) {
         g.beginPath();
         g.moveTo(x, 0);
@@ -6422,12 +6418,11 @@ html.native:not(.glass) .sheet {
       }
     }
     if (mv) {
-      if (NATIVE) {
-        raf = 1;
-        setTimeout(() => {
+      if (NATIVE && S.sw.glass) {
+        raf = requestAnimationFrame(() => {
           raf = 0;
           drawCar2();
-        }, 28);
+        });
       } else drawCar2();
     }
   }, drawMap2 = function() {
@@ -7995,7 +7990,7 @@ html.native:not(.glass) .sheet {
           } catch (_) {
           }
         }
-        return `<div class="lab">APP</div>${row("Versione", "Tesla " + esc(st.ver || "") + " \xB7 schermata " + WEBV.slice(6, 8) + "/" + WEBV.slice(4, 6) + " " + WEBV.slice(8, 10) + ":" + WEBV.slice(10, 12))}${row("Aggiornamenti", updLabel2(), 'id="upd"', "save")}${updMore2()}${row("Riavvia il launcher", "Riavvia", 'id="rst"', "rst")}<div class="lab">COLLEGAMENTI CON L'AUTORADIO</div>${row("Servizio comandi Topway", st.xt ? "Collegato" : "Non collegato")}${row("Canale diretto radio", st.tw ? "Aperto \xB7 " + fmt(S.radio.freq) : "Chiuso")}${row("Canale canbox", NATIVE ? NAT("canStatus") || "" : "Aperto")}${row("Impara il livello del carburante", S.fuelStage == 1 ? "Dopo il pieno" : "Prima del pieno", 'id="fuelw"', "car")}${row("Impara i dati della canbox", "Avvia", 'id="canw"', "car")}<div class="lab">PERMESSI</div>${row("GPS", st.gps ? "Attivo" : "Da attivare")}${row("Lettura notifiche (musica, Maps)", st.notif ? "Attiva" : "Da attivare")}${row("Finestre sopra le app", st.overlay ? "Attivo" : "Da attivare")}`;
+        return `<div class="lab">APP</div>${row("Versione", "Tesla " + esc(st.ver || "") + " \xB7 schermata " + WEBV.slice(6, 8) + "/" + WEBV.slice(4, 6) + " " + WEBV.slice(8, 10) + ":" + WEBV.slice(10, 12))}${row("Aggiornamenti", updLabel2(), 'id="upd"', "save")}${updMore2()}${row("Riavvia l'autoradio", "Riavvia", 'id="rbt"', "rst") + row("Riavvia solo il launcher", "Riavvia", 'id="rst"', "rst")}<div class="lab">COLLEGAMENTI CON L'AUTORADIO</div>${row("Servizio comandi Topway", st.xt ? "Collegato" : "Non collegato")}${row("Canale diretto radio", st.tw ? "Aperto \xB7 " + fmt(S.radio.freq) : "Chiuso")}${row("Canale canbox", NATIVE ? NAT("canStatus") || "" : "Aperto")}${row("Impara il livello del carburante", S.fuelStage == 1 ? "Dopo il pieno" : "Prima del pieno", 'id="fuelw"', "car")}${row("Impara i dati della canbox", "Avvia", 'id="canw"', "car")}<div class="lab">PERMESSI</div>${row("GPS", st.gps ? "Attivo" : "Da attivare")}${row("Lettura notifiche (musica, Maps)", st.notif ? "Attiva" : "Da attivare")}${row("Finestre sopra le app", st.overlay ? "Attivo" : "Da attivare")}`;
       }
       default:
         return `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">${[...true ? [["fan", NS.clLive ? CL.on ? "Clima " + (CL.temp ? String(CL.temp).replace(".", ",") + "\xB0" : "acceso") : "Clima spento" : "Clima", "cl2"], ["gauge", "Batteria " + (NS.volt ? NS.volt.toFixed(1).replace(".", ",") + " V" : "--"), "bt2"]] : [["lock", CAR.locked ? "Bloccata" : "Sbloccata", "lk2"], ["light", ["Luci spente", "Posizione", "Anabbaglianti", "Abbaglianti"][CAR.lights], "lt2"], ["trunk", CAR.trunk ? "Bagagliaio aperto" : "Bagagliaio chiuso", "tr2"]], ["scroff", "Schermo nero", "nt"], ["sun", ["Tema automatico", "Tema scuro", "Tema chiaro"][S.theme], "th3"]].map(([i, l, id]) => `<button id="${id}" style="height:170px;border-radius:18px;background:var(--card)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:22px">${ic(i, 46)}${l}</button>`).join("")}</div><p style="color:var(--mu);font-size:20px;margin-top:20px">${NS.doorLive ? "Porte: " + doorTxt2() + ". La chiusura centralizzata non arriva dalla canbox." : "Porte e bagagliaio compariranno qui appena la canbox li segnala."}</p>`;
@@ -8148,6 +8143,11 @@ html.native:not(.glass) .sheet {
       fillSheet2();
     }));
     q("#upd", updGo2);
+    q("#rbt", () => ask2("Riavviare l'autoradio?", "Si spegne e si riaccende da sola, ci vuole circa un minuto. La radio e le app ripartono da capo.", [{ l: "Riavvia", f: () => {
+      if (NATIVE && window.Car && Car.rebootUnit) NAT("rebootUnit");
+      else if (NATIVE) toast2("Per questo tasto serve l'ultima installazione dal PC");
+      else toast2("Nel simulatore non si riavvia");
+    } }]));
     q("#rst", () => {
       toast2("Riavvio\u2026");
       setTimeout(() => NATIVE ? NAT("restart") : location.reload(), 300);
@@ -9688,7 +9688,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
-  const WEBV = "202612182106";
+  const WEBV = "202612190107";
   const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
