@@ -5182,6 +5182,10 @@ html.native:not(.glass) .sheet {
     }
   }, AU2 = function() {
     if (!S.audio) S.audio = { bass: 10, mid: 10, treble: 10, bal: 10, fad: 10, spd: 0, prof: "all" };
+    if (!S.audio.spdReset) {
+      S.audio.spdReset = 1;
+      S.audio.spd = 0;
+    }
     return S.audio;
   }, auSend2 = function(k, v) {
     if (!NATIVE) return;
@@ -9381,7 +9385,7 @@ html.native:not(.glass) .sheet {
       const e = s.querySelector("#tmp");
       if (e) e.textContent = Math.round(NS.temp) + "\xB0";
     }).catch(() => {
-      wxAt = 0;
+      wxAt = Date.now() - 18 * 6e4;
     });
   }, updAlert2 = function() {
     const el = s.querySelector("#dalert");
@@ -9716,7 +9720,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
-  const WEBV = "202612190112";
+  const WEBV = "202612192319";
   const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
@@ -9730,6 +9734,13 @@ html.native:not(.glass) .sheet {
   const LIM = { v: 0, at: 0, lat: 0, lon: 0, cams: [], camAt: 0, camLat: 0, camLon: 0, warned: {}, busy: 0 };
   const OVPS = ["https://overpass-api.de/api/interpreter?data=", "https://overpass.kumi.systems/api/interpreter?data="];
   const OVQ = { i: 0, fail: 0, until: 0 };
+  setTimeout(() => {
+    if (NATIVE) {
+      const a = AU2();
+      NAT("audioSet", 9, a.spd || 0);
+      NAT("log", "volume con la velocita all'avvio: " + (a.spd || 0));
+    }
+  }, 6e3);
   const AUW = { bass: 5, mid: 7, treble: 6, bal: 4, fad: 3 };
   const AUQ = { on: false, t: {}, v: {}, at: {} };
   const dB = (v) => v == 10 ? "0" : (v > 10 ? "+" : "\u2212") + Math.abs(v - 10);
