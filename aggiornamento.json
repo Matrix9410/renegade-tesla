@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612190112,
-  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/e121f88f8a1b11f20c4996cebcd76af870c6bd62/web/index.html",
-  "size": 961208
+  "v": 202612192319,
+  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/4dd380293484d8002cfaa3f9a9df8751f03023d9/web/index.html",
+  "size": 961502
  },
- "note": "Freccia agganciata alla strada"
+ "note": "Volume con la velocita spento, meteo offline"
 }
