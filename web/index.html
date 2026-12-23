@@ -762,7 +762,6 @@ button {
 <div id="keys"><button data-k="home">HOME</button><button data-k="back">INDIETRO</button><button data-k="nav">NAVIGATORE</button><button data-k="prev">⏮</button><button class="knob" data-k="knob" aria-label="Manopola" title="Rotella: volume · clic: App · tieni premuto: Assistente"></button><button data-k="next">⏭</button><button data-k="bt">BT</button><button data-k="fm">FM</button><button class="knob" data-k="circle" style="width:40px;min-width:40px;height:40px;background:#202124;border:2px solid #3a3b3f" aria-label="Muto" title="Muto"></button><small>Tasti fisici: tocco breve e pressione lunga · manopola: rotella del mouse</small></div></div></div>
 <aside id="side"><h2>Simulazione</h2><p>Fingi di guidare: lo schermo reagisce come in auto.</p>
 <h3>Avvisi</h3><div class="bt"><button id="simNtf">Prova un avviso</button></div>
-<h3>Schermo diviso</h3><div class="bt"><button id="simSplit">Apri YouTube diviso</button></div>
 <h3>Tema</h3><div class="bt"><button data-th="0">Automatico</button><button data-th="1">Scuro</button><button data-th="2">Chiaro</button></div>
 <h3>Guida</h3><label>Velocità <input id="spd" type="range" min="0" max="140" value="0"><output id="spdo">0 km/h</output></label>
 <label><input id="navon" type="checkbox"> Navigazione in corso</label>
@@ -944,7 +943,7 @@ svg.i {
   transition: transform .9s cubic-bezier(.2, .8, .2, 1);
 }
 #car.tilt {
-  transform: perspective(650px) translateY(70px) rotateX(60deg) scale(.95, 1.4);
+  transform: perspective(900px) translateY(105px) rotateX(50deg) scale(1.12, 1.25);
 }
 .L .pg:first-child:has(#car) {
   overflow: hidden;
@@ -3732,6 +3731,9 @@ html.native.glass .nbox {
   padding: 16px 20px;
   gap: 16px;
 }
+#tdt {
+  top: 200px;
+}
 .turn.dt {
   transition: opacity .3s, transform .3s;
 }
@@ -5614,7 +5616,7 @@ html.native:not(.glass) .sheet {
     const park = isPark();
     s.innerHTML = (park ? parkHTML2() : `
  <div class="L"><div class="lp" id="lp" style="transform:translateX(-${lpage * 640}px)">
-   <div class="pg">${mapLeft ? `${NATIVE && window.L || !NATIVE && window.SIMPM ? '<div id="map"></div>' : '<canvas id="map"></canvas>'}${navOn ? `<div class="turn sm">${TNf().a ? `<img src="${TNf().a}" width="44" height="44" alt="">` : turnSVG(44)}<div><div style="font-size:32px;font-weight:500">${TNf().d}</div><div style="font-size:19px;opacity:.8">${TNf().s}</div></div></div>` : ""}<div class="lsw" aria-hidden="true"></div><button class="pill swapm" id="swapM">${ic("screen", 26)}Mappa grande</button>` : `<canvas id="car" width="640" height="1080"></canvas><div id="tags"></div><div id="dalert"></div>`}</div></div>
+   <div class="pg">${mapLeft ? `${NATIVE && window.L || !NATIVE && window.SIMPM ? '<div id="map"></div>' : '<canvas id="map"></canvas>'}${navOn ? `<div class="turn sm">${TNf().a ? `<img src="${TNf().a}" width="44" height="44" alt="">` : turnSVG(44)}<div><div style="font-size:32px;font-weight:500">${TNf().d}</div><div style="font-size:19px;opacity:.8">${TNf().s}</div></div></div>` : ""}<div class="lsw" aria-hidden="true"></div><button class="pill swapm" id="swapM">${ic("screen", 26)}Mappa grande</button>` : `<canvas id="car" width="640" height="1080"></canvas><div id="tags"></div><div id="dalert"></div>${navOn ? `<div class="turn sm dt" id="tdt">${TNf().a ? `<img src="${TNf().a}" width="52" height="52" alt="">` : turnSVG(52)}<div><div style="font-size:36px;font-weight:500">${TNf().d}</div><div style="font-size:20px;opacity:.85">${TNf().s}</div></div></div>` : ""}`}</div></div>
   ${statusHTML2()}
   <div class="spd ${mapLeft && lpage == 0 ? "glassy" : ""}"><b id="spdv">${Math.round(speed)}</b>${limHTML2()}<span>km/h</span><div class="prnd"><i>P</i><i class="r">R</i><i>N</i><i class="d">D</i></div></div>
  </div>
@@ -5770,11 +5772,10 @@ html.native:not(.glass) .sheet {
     return `<div class="appw ${appFull ? "full" : ""}" id="appw" ${an2 ? "" : 'style="animation:none"'}><div class="awh"><i class="ai" style="background:${c};width:52px;height:52px;font-size:24px">${esc(ini(appWin))}</i><span style="font-size:28px;flex:1">${esc(appWin)}</span><button class="pill" id="awF">${ic(appFull ? "back" : "screen", 26)}${appFull ? "Riduci" : "Tutto schermo"}</button><button class="x" id="awX" aria-label="Chiudi app">${ic("close", 30)}</button></div>
  <div class="awb" style="background:linear-gradient(150deg,${c},${c}55 55%,#000 120%)"><i class="ai" style="background:#ffffff22;width:180px;height:180px;font-size:90px;border-radius:44px">${esc(ini(appWin))}</i><div style="font-size:42px;font-weight:300;color:#fff">${esc(appWin)}</div><div style="font-size:21px;color:#ffffffbb;max-width:700px;text-align:center">Qui si apre l'app vera. Da fermo parte a tutto schermo; con \xABRiduci\xBB passa nella parte grande di destra e a sinistra torni a vedere auto, mappa o calendario.</div></div></div>`;
   }, vpScale2 = function() {
-    const w = vp.clientWidth, h = vp.clientHeight;
-    NS.winSplit = !!(NATIVE && w > 200 && w < 1500 && h > 600);
-    return NS.winSplit ? h / 1200 : w / 1920;
+    NS.winSplit = false;
+    return vp.clientWidth / 1920;
   }, splitOn2 = function() {
-    return NATIVE ? !!NS.winSplit : !!(appWin && !appFull && S.sw && S.sw.split);
+    return false;
   }, bindSplit2 = function() {
     var _a, _b;
     (_a = s.querySelector(".sdiv")) == null ? void 0 : _a.remove();
@@ -7928,8 +7929,8 @@ html.native:not(.glass) .sheet {
     if (msg) toast2(msg);
     render2();
   }, navGeo2 = function() {
-    const a = Math.max(0, NAV.i);
-    return { type: "Feature", geometry: { type: "LineString", coordinates: [[NS.lon || NAV.pts[a][1], NS.lat || NAV.pts[a][0]], ...NAV.pts.slice(a + 1).map((p) => [p[1], p[0]])] } };
+    const a = Math.max(0, NAV.i), P2 = MA && MA.cur ? MA.cur : [NS.lat, NS.lon];
+    return { type: "Feature", geometry: { type: "LineString", coordinates: [[P2[1] || NAV.pts[a][1], P2[0] || NAV.pts[a][0]], ...NAV.pts.slice(a + 1).map((p) => [p[1], p[0]])] } };
   }, navDraw2 = function() {
     if (!NAV.on || !NAV.pts.length) return;
     if (GLM) {
@@ -8151,7 +8152,7 @@ html.native:not(.glass) .sheet {
           } catch (_) {
           }
         }
-        return `<div class="lab">APP</div>${row("Versione", "Tesla " + esc(st.ver || "") + " \xB7 schermata " + WEBV.slice(6, 8) + "/" + WEBV.slice(4, 6) + " " + WEBV.slice(8, 10) + ":" + WEBV.slice(10, 12))}${!NATIVE || window.Car && Car.launchSplit ? row("Schermo diviso per le app (prova)", S.sw.split ? "T" : "F", 'id="swsplit"', "screen") : ""}${row("Internet", navigator.onLine ? "Collegato" : "Non collegato \xB7 serve l'hotspot del telefono con i dati attivi")}${row("Aggiornamenti", updLabel2(), 'id="upd"', "save")}${updMore2()}${row("Riavvia l'autoradio", "Riavvia", 'id="rbt"', "rst") + row("Riavvia solo il launcher", "Riavvia", 'id="rst"', "rst")}<div class="lab">COLLEGAMENTI CON L'AUTORADIO</div>${row("Servizio comandi Topway", st.xt ? "Collegato" : "Non collegato")}${row("Canale diretto radio", st.tw ? "Aperto \xB7 " + fmt(S.radio.freq) : "Chiuso")}${row("Canale canbox", NATIVE ? NAT("canStatus") || "" : "Aperto")}${row("Impara il livello del carburante", S.fuelStage == 1 ? "Dopo il pieno" : "Prima del pieno", 'id="fuelw"', "car")}${row("Impara i dati della canbox", "Avvia", 'id="canw"', "car")}<div class="lab">PERMESSI</div>${row("GPS", st.gps ? "Attivo" : "Da attivare")}${row("Lettura notifiche (musica, Maps)", st.notif ? "Attiva" : "Da attivare")}${row("Finestre sopra le app", st.overlay ? "Attivo" : "Da attivare")}`;
+        return `<div class="lab">APP</div>${row("Versione", "Tesla " + esc(st.ver || "") + " \xB7 schermata " + WEBV.slice(6, 8) + "/" + WEBV.slice(4, 6) + " " + WEBV.slice(8, 10) + ":" + WEBV.slice(10, 12))}${row("Internet", navigator.onLine ? "Collegato" : "Non collegato \xB7 serve l'hotspot del telefono con i dati attivi")}${row("Aggiornamenti", updLabel2(), 'id="upd"', "save")}${updMore2()}${row("Riavvia l'autoradio", "Riavvia", 'id="rbt"', "rst") + row("Riavvia solo il launcher", "Riavvia", 'id="rst"', "rst")}<div class="lab">COLLEGAMENTI CON L'AUTORADIO</div>${row("Servizio comandi Topway", st.xt ? "Collegato" : "Non collegato")}${row("Canale diretto radio", st.tw ? "Aperto \xB7 " + fmt(S.radio.freq) : "Chiuso")}${row("Canale canbox", NATIVE ? NAT("canStatus") || "" : "Aperto")}${row("Impara il livello del carburante", S.fuelStage == 1 ? "Dopo il pieno" : "Prima del pieno", 'id="fuelw"', "car")}${row("Impara i dati della canbox", "Avvia", 'id="canw"', "car")}<div class="lab">PERMESSI</div>${row("GPS", st.gps ? "Attivo" : "Da attivare")}${row("Lettura notifiche (musica, Maps)", st.notif ? "Attiva" : "Da attivare")}${row("Finestre sopra le app", st.overlay ? "Attivo" : "Da attivare")}`;
       }
       default:
         return `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">${[...true ? [["fan", NS.clLive ? CL.on ? "Clima " + (CL.temp ? String(CL.temp).replace(".", ",") + "\xB0" : "acceso") : "Clima spento" : "Clima", "cl2"], ["gauge", "Batteria " + (NS.volt ? NS.volt.toFixed(1).replace(".", ",") + " V" : "--"), "bt2"]] : [["lock", CAR.locked ? "Bloccata" : "Sbloccata", "lk2"], ["light", ["Luci spente", "Posizione", "Anabbaglianti", "Abbaglianti"][CAR.lights], "lt2"], ["trunk", CAR.trunk ? "Bagagliaio aperto" : "Bagagliaio chiuso", "tr2"]], ["scroff", "Schermo nero", "nt"], ["sun", ["Tema automatico", "Tema scuro", "Tema chiaro"][S.theme], "th3"]].map(([i, l, id]) => `<button id="${id}" style="height:170px;border-radius:18px;background:var(--card)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:22px">${ic(i, 46)}${l}</button>`).join("")}</div><p style="color:var(--mu);font-size:20px;margin-top:20px">${NS.doorLive ? "Porte: " + doorTxt2() + ". La chiusura centralizzata non arriva dalla canbox." : "Porte e bagagliaio compariranno qui appena la canbox li segnala."}</p>`;
@@ -9451,6 +9452,14 @@ html.native:not(.glass) .sheet {
       if (MA) MA.run = false;
       return;
     }
+    if (NAV.on && GLM && now - (MA.rtAt || 0) > 250) {
+      MA.rtAt = now;
+      try {
+        const sr = GLM.getSource("rt");
+        if (sr) sr.setData(navGeo2());
+      } catch (_) {
+      }
+    }
     now = now || performance.now();
     if (NATIVE && MA.lastDraw && now - MA.lastDraw < 30) {
       requestAnimationFrame(mapAnim2);
@@ -10024,7 +10033,7 @@ html.native:not(.glass) .sheet {
   const turnSVG = (z) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" style="fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none"><path d="M6 20V11h11M13 7l4 4-4 4"/></svg>`;
   const REC0 = [["Concessionario Jeep", "Viale Europa 12", "5 km"], ["Piazza Duomo", "Milano", "12 km"], ["Il Casato Mag", "Sede", "8 km"], ["Stazione di servizio Q8", "Via Emilia", "2 km"]];
   const recList = () => NATIVE ? (S.navHist || []).map((d) => [d, "", ""]) : REC0;
-  const WEBV = "202612201603";
+  const WEBV = "202612231346";
   const NBS = { open: false, q: "" };
   const PK = { hl: [[753, 553, 30], [589, 516, 22]], fog: [[760, 626], [600, 580]], tl: [1338, 421], mi: [1050, 447], tf: [[799, 548], [589, 516]] };
   const PA = { pos: 0, low: 0, high: 0, rev: 0 };
@@ -10817,10 +10826,6 @@ html.native:not(.glass) .sheet {
   if (S.sw.welcome && !NATIVE) boot();
   if (NATIVE) NAT("log", "interfaccia disegnata, scala " + (vp.clientWidth / 1920).toFixed(2) + " vp " + vp.clientWidth + "x" + vp.clientHeight);
   if (NATIVE) NAT("ready");
-}
-{
-  const b = document.getElementById("simSplit");
-  if (b) b.onclick = () => window.__simSplit && window.__simSplit();
 }
 {
   const DEMO = ["Stazione salvata: RTL 102.5", "Autovelox tra 400 m: limite 50", "Aggiornamento pronto: nuova versione scaricata", "Telefono collegato: iPhone", "Carburante basso: autonomia 60 km", "Nessuna rete: la mappa usa i dati salvati"];
