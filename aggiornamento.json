@@ -1,8 +1,8 @@
 {
  "web": {
-  "v": 202612201603,
-  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/1efe30ec902fd04e45fc2894d8e5b6b953c05d29/web/index.html",
-  "size": 973657
+  "v": 202612231346,
+  "url": "https://raw.githubusercontent.com/Matrix9410/renegade-tesla/610c3978b6a9335d5bc5b3043ded7f732dcead7d/web/index.html",
+  "size": 973669
  },
- "note": "Schermo diviso (prova)"
+ "note": "Tolto schermo diviso, auto come prima, linea blu e svolte"
 }
